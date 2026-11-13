@@ -56,3 +56,7 @@ Without the file, the pollen line stays hidden and no pollen request is made.
 
 ## License
 The code is released under the [MIT License](LICENSE). The bundled Inter font keeps its own SIL Open Font License (`licenses/Inter-OFL.txt`).
+
+---
+
+Built by [Bhaskar Pandey](https://www.bhaskarpandey.com).
