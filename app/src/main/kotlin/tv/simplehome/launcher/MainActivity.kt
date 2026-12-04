@@ -35,8 +35,11 @@ import java.time.temporal.ChronoUnit
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
-/** Package of the TV inputs app; change here if the device's input picker differs. */
+/** Package of the TV inputs app on the original device; other TVs fall back to [VIEW_INPUTS_ACTION]. */
 const val INPUTS_PACKAGE = "com.vt.tv.tvcenter"
+
+/** Standard Android TV action that opens the system input (source) picker, e.g. on TCL. */
+const val VIEW_INPUTS_ACTION = "com.android.tv.action.VIEW_INPUTS"
 
 private const val PREFS = "home"
 private const val PREF_FAVORITES = "favorites"
@@ -874,7 +877,7 @@ class MainActivity : Activity() {
         }
         pillRow.removeAllViews()
         pills.clear()
-        addPill("Inputs") { launchPackage(INPUTS_PACKAGE) }
+        addPill("Inputs") { launchInputs() }
         addPill("Settings") { launchIntent(Intent(Settings.ACTION_SETTINGS)) }
         addPill("Wallpaper") { chooseWallpaper() }
         addPill("All apps") { showAll() }
@@ -1251,6 +1254,14 @@ class MainActivity : Activity() {
         val intent = packageManager.getLeanbackLaunchIntentForPackage(pkg)
             ?: packageManager.getLaunchIntentForPackage(pkg)
         if (intent == null) toast("App not installed") else launchIntent(intent)
+    }
+
+    private fun launchInputs() {
+        val own = packageManager.getLeanbackLaunchIntentForPackage(INPUTS_PACKAGE)
+            ?: packageManager.getLaunchIntentForPackage(INPUTS_PACKAGE)
+        lastLaunchedPackage = null
+        pendingHomeRestore = true
+        launchIntent(own ?: Intent(VIEW_INPUTS_ACTION))
     }
 
     private fun launchIntent(intent: Intent) {
